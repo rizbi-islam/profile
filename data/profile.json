@@ -1,148 +1,598 @@
 {
+  "careerStart": "2025-03",
   "personal": {
     "name": "Rizbi Islam",
-    "title": "Software Quality Assurance Engineer",
-    "tagline": "Expert in Manual & Automation Testing | Framework Builder",
+    "title": "Software Quality Assurance & Data Migration Engineer",
+    "headline": "I test mission-critical software and make sure production data lands clean.",
+    "tagline": "SQA Engineer | Data Migration QA (76 Live Municipal Modules) | API & Load Testing | Test Automation",
     "email": "rizbi.cse@gmail.com",
-    "phone": "(+880) 1609084529",
     "location": "Dhaka, Bangladesh",
-    "summary": "Result-oriented Software Quality Assurance (SQA) Engineer with hands-on experience in manual and automation testing of web applications. I build modern, scalable test automation frameworks using both Playwright and Cypress, implementing industry best practices like Page Object Model and data-driven testing. Skilled in ensuring high-quality releases through comprehensive test strategies and CI/CD integration.",
+    "availability": "Open to SQA Engineer, QA Automation & Data QA roles",
+    "summary": "SQA Engineer with hands-on production experience in functional, API, performance, automation, and SQL Server data-migration testing for municipal and city-corporation revenue systems. Delivered 76 live production modules across Water, Trade License, and Holding Tax on a centralized Pourashava platform (1 to 3 modules per municipality depending on rollout scope), owning schema mapping, legacy Bengali Unicode normalization, reconciliation, and client onboarding. Previously verified the Dhaka North City Corporation (DNCC) revenue automation system under strict national public-sector QA inspection standards, including Phase-1 load testing and BIDA-to-DNCC REST API integration testing.",
+    "resume": "assets/Rizbi_Islam_Resume.pdf",
     "social": {
       "linkedin": "https://linkedin.com/in/rizbi-islam",
       "github": "https://github.com/rizbi-islam",
-      "portfolio": "https://rizbi-islam.github.io/r_repo"
+      "github_projects": "https://github.com/rizbiislam",
+      "portfolio": "https://rizbi-islam.github.io/profile"
     },
-    "resume": "assets/resume.pdf"
+    "phone": "+880 1609-084529",
+    "jobTitle": "SQA & Data Migration Engineer"
   },
+  "seo": {
+    "title": "Rizbi Islam | SQA Engineer, Data Migration QA (76 Live Modules), API & Load Testing"
+  },
+  "impact": [
+    {
+      "label": "Live Production Modules",
+      "value": "76",
+      "note": "Water, Trade License & Holding Tax running in production DB (1–3 modules per Pourashava)"
+    },
+    {
+      "label": "Years in Production QA",
+      "value": "auto",
+      "note": "Since March 2025 (GovTech, ERP & high-traffic portals)"
+    },
+    {
+      "label": "DNCC Admin Panels Verified",
+      "value": "10+",
+      "note": "Citizen Portal, Corporation Portal & BIDA REST API sync"
+    },
+    {
+      "label": "QA Disciplines Covered",
+      "value": "6",
+      "note": "Functional, Regression, UAT, API, Load & SQL Data Migration"
+    }
+  ],
+  "modules": [
+    {
+      "id": "all",
+      "name": "All 76 Live Modules",
+      "scope": "Centralized Production DB",
+      "summary": "76 live municipal modules migrated, reconciled, and actively running in a centralized SQL Server production database powering the live application. Depending on each Pourashava's rollout scope, sites run 1, 2, or all 3 core revenue modules.",
+      "checks": [
+        "Source-vs-loaded row & amount parity checks before production cutover",
+        "Unicode NFC normalization to eliminate silent Bijoy/SutonnyMJ mismatches",
+        "Transactional, reversible SQL correction scripts keyed on stable IDs",
+        "Post-load regression and municipal operator UAT onboarding"
+      ]
+    },
+    {
+      "id": "holding",
+      "name": "Holding / Property Tax",
+      "scope": "Core Revenue Module",
+      "summary": "Multi-table migration of master holding registers, ward/street hierarchies, tax-head breakdowns, arrear history, and billing rules.",
+      "checks": [
+        "Proportional tax-head splits (holding, water, lighting, conservancy) using fixed catalog rates",
+        "Largest-remainder rounding so split child rows equal master totals to the exact paisa",
+        "Rule-based account number generation with strict zero-padding & length validation",
+        "Payment history and arrear-opening reconciliation across related child tables"
+      ]
+    },
+    {
+      "id": "trade",
+      "name": "Trade License",
+      "scope": "Core Revenue Module",
+      "summary": "Cleaning, deduplication, fee/VAT normalization, and database/portal onboarding for legacy Pourashava trade-license registers.",
+      "checks": [
+        "Composite matching (mobile + business name) where legacy license numbers had duplicates",
+        "Strict never-decrease fee rule with coupled VAT and total recalculation",
+        "Three-bucket pre-validation (Ready / Needs Review / Excluded) before batch loads",
+        "Resumable JSONL audit logs keyed by row serial for traceable execution"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water Billing",
+      "scope": "Core Revenue Module",
+      "summary": "Onboarding municipal water consumer records, connection categories, billing history, and arrear balances into the centralized production schema.",
+      "checks": [
+        "Consumer-to-holding and ward foreign-key resolution in SQL Server staging",
+        "Legacy Excel/PDF consumer register normalization and Bangla text cleanup",
+        "Arrear and current-bill balance verification against municipality sign-off sheets",
+        "End-to-end UAT validation of water billing workflows with municipal operators"
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "step": "01",
+      "title": "Legacy Extract",
+      "tools": "Python · openpyxl · pdfplumber",
+      "detail": "Ingest inconsistent Excel, Word, PDF, and legacy SQL dumps from Pourashavas without silent OLEDB type-guessing corruption."
+    },
+    {
+      "step": "02",
+      "title": "Unicode & Schema Map",
+      "tools": "Bijoy/SutonnyMJ → Unicode NFC",
+      "detail": "Convert ANSI Bengali fonts, NFC-normalize headers and join keys, and map source columns to multi-table target schemas."
+    },
+    {
+      "step": "03",
+      "title": "Rule & Split Engine",
+      "tools": "Python · Streamlit · pytest",
+      "detail": "Apply per-site JSON head catalogs, proportional arrear splits with exact-paisa rounding, and 3-bucket pre-validation."
+    },
+    {
+      "step": "04",
+      "title": "SQL Staging & Reconcile",
+      "tools": "SQL Server · SSMS",
+      "detail": "Run transactional INSERT...SELECT loads, verify source-vs-loaded counts and totals, and log every exception before cutover."
+    },
+    {
+      "step": "05",
+      "title": "API, Load & UAT Gate",
+      "tools": "Postman · Newman · JMeter · Playwright",
+      "detail": "Validate REST endpoints, session load behavior, UI regression, and deliver client onboarding sign-off."
+    }
+  ],
   "skills": {
-    "automationFrameworks": [
-      { "name": "Playwright", "level": 85 },
-      { "name": "Cypress", "level": 80 },
-      { "name": "Selenium WebDriver", "level": 95 },
-      { "name": "TestNG", "level": 90 }
-    ],
-    "programming": [
-      { "name": "JavaScript", "level": 85 },
-      { "name": "Java", "level": 85 }
-    ],
-    "testingTools": [
-      { "name": "Postman", "level": 95 },
-      { "name": "Newman", "level": 90 },
-      { "name": "JMeter", "level": 75 },
-      { "name": "Locust", "level": 70 },
-      { "name": "TestRail", "level": 85 }
-    ],
-    "methodologies": [
-      "Agile/Scrum",
-      "SDLC/STLC",
-      "Page Object Model (POM)",
-      "Data-Driven Testing",
-      "Cross-Browser Testing",
-      "CI/CD with GitHub Actions",
-      "API Testing",
-      "Performance Testing"
-    ],
-    "versionControl": ["Git", "GitHub"],
-    "coreCompetencies": [
-      "End-to-End Test Framework Design",
-      "Defect Tracking & Reporting",
-      "Test Strategy Planning",
-      "Team Collaboration"
+    "groups": [
+      {
+        "name": "Testing & Quality Engineering",
+        "items": [
+          {
+            "name": "Functional, Regression, Smoke & UAT",
+            "tier": "Daily use",
+            "proof": "Enterprise municipal ERP & city-corp portals"
+          },
+          {
+            "name": "Data Migration & Reconciliation QA",
+            "tier": "Daily use",
+            "proof": "76 live production modules reconciled"
+          },
+          {
+            "name": "Risk-Based Test Design & Defect Triage",
+            "tier": "Daily use",
+            "proof": "Jira defect lifecycle & client sign-off reports"
+          },
+          {
+            "name": "AI-Assisted QA & Script Auditing",
+            "tier": "Daily use",
+            "proof": "Prompting, reviewing & guarding AI code with pytest/SQL checks"
+          }
+        ]
+      },
+      {
+        "name": "API & Performance Testing",
+        "items": [
+          {
+            "name": "Postman & Newman (CLI + HTML Reports)",
+            "tier": "Daily use",
+            "proof": "BIDA-to-DNCC REST API sync & pre-release suites"
+          },
+          {
+            "name": "Apache JMeter",
+            "tier": "Working",
+            "proof": "Session-based load tests on ASP.NET WebForms & DNCC portals"
+          },
+          {
+            "name": "Locust (Python)",
+            "tier": "Working",
+            "proof": "Concurrent-user load tests for high-traffic portals"
+          }
+        ]
+      },
+      {
+        "name": "Test Automation",
+        "items": [
+          {
+            "name": "Playwright (TypeScript & Python) + pytest",
+            "tier": "Daily use",
+            "proof": "POM E2E, mobile responsive & batch-entry suites"
+          },
+          {
+            "name": "Cypress (Page Object Model)",
+            "tier": "Working",
+            "proof": "JavaScript UI automation suite on GitHub"
+          },
+          {
+            "name": "Selenium WebDriver + TestNG (Java)",
+            "tier": "Working",
+            "proof": "OpenCart UI checkout automation suite on GitHub"
+          }
+        ]
+      },
+      {
+        "name": "Database & ETL Verification",
+        "items": [
+          {
+            "name": "SQL Server / SSMS (T-SQL)",
+            "tier": "Daily use",
+            "proof": "Staging, transactional INSERT...SELECT, reconciliation queries"
+          },
+          {
+            "name": "Python ETL (pandas, openpyxl, pdfplumber)",
+            "tier": "Daily use",
+            "proof": "150k+ row vectorized processing & validation"
+          },
+          {
+            "name": "Bengali Unicode Normalization (NFC, Bijoy)",
+            "tier": "Daily use",
+            "proof": "Custom converter package + DB text cleanup"
+          },
+          {
+            "name": "MySQL",
+            "tier": "Working",
+            "proof": "Backend query verification"
+          }
+        ]
+      },
+      {
+        "name": "Engineering & DevOps",
+        "items": [
+          {
+            "name": "Jira & Git / GitHub",
+            "tier": "Daily use"
+          },
+          {
+            "name": "Python, TypeScript, JavaScript, Java, Streamlit",
+            "tier": "Daily use"
+          },
+          {
+            "name": "GitHub Actions CI/CD",
+            "tier": "Working",
+            "proof": "Automated Playwright UI/API regression & HTML reports"
+          },
+          {
+            "name": "Docker",
+            "tier": "Learning"
+          }
+        ]
+      }
     ]
   },
-  "projects": [
-    {
-      "id": 1,
-      "title": "Automation Exercise Testing with Playwright",
-      "description": "Built a complete Playwright framework from scratch to test the Automation Exercise website. This framework covers all major user workflows: from signing up and logging in to browsing products, completing purchases, and submitting contact forms. What makes this stand out is the professional setup - I configured it for cross-browser testing (Chrome, Firefox, Safari), parallel execution, and detailed HTML reports that show exactly what went wrong with screenshots and traces when tests fail. The structure is clean and maintainable, with each feature having its own dedicated test file.",
-      "technologies": ["Playwright", "JavaScript", "Node.js"],
-      "keyFeatures": [
-        "Cross-browser testing on Chromium, Firefox, and WebKit",
-        "Parallel test execution for faster runs",
-        "Automatic screenshots on failure",
-        "Detailed trace collection for debugging",
-        "Modular test organization by feature"
-      ],
-      "category": "Automation Testing",
-      "github": "https://github.com/rizbiislam/AutomationExercise_testing",
-      "link": "https://automationexercise.com/",
-      "liveDemo": "https://automationexercise.com/"
-    },
-    {
-      "id": 2,
-      "title": "Automation Exercise Testing with Cypress",
-      "description": "Created a production-ready Cypress framework using the Page Object Model design pattern. This isn't just a bunch of tests thrown together - it's properly engineered with separate files for page locators and actions, making it easy to maintain as the application changes. I set up data-driven testing using JSON files, so test data is separate from test logic. The framework includes organized test suites for smoke, sanity, and regression testing, and it's CI/CD ready with GitHub Actions configured to run tests automatically on every code change.",
-      "technologies": ["Cypress", "JavaScript", "Page Object Model"],
-      "keyFeatures": [
-        "Page Object Model implementation",
-        "Data-driven testing with JSON fixtures",
-        "GitHub Actions CI/CD pipeline",
-        "Organized test suites (smoke, sanity, regression)",
-        "Clean separation of locators and actions"
-      ],
-      "category": "Automation Testing",
-      "github": "https://github.com/rizbiislam/Automation-Exercise-testing-with-Cypress",
-      "link": "https://automationexercise.com/"
-    },
-    {
-      "id": 3,
-      "title": "OpenCart Automation",
-      "description": "This repository appears to contain automation tests for the OpenCart e-commerce platform. The specific details about the framework and technologies used would need to be reviewed from the repository content directly, as access to analyze it wasn't available during this review.",
-      "technologies": ["Automation Framework"],
-      "category": "E-commerce Testing",
-      "note": "Repository content requires direct review for detailed analysis",
-      "github": "https://github.com/rizbiislam/OpenCart-Automation",
-      "link": "https://www.opencart.com/"
-    }
-  ],
-  "experience": [
-    {
-      "id": 1,
-      "company": "RK Software (Bangladesh) Limited",
-      "position": "IT Executive & QA Engineer",
-      "period": "March 2025 – Present",
-      "location": "Dhaka, Bangladesh",
-      "achievements": [
-        "Performed end-to-end testing of full-stack systems including web UIs and backend logic",
-        "Managed the complete defect lifecycle and coordinated fixes and retests for timely releases",
-        "Contributed to two national-level government projects (DNCC & CCC Revenue Management Systems)"
-      ],
-      "technologies": ["Playwright", "Cypress", "Postman", "JMeter"]
-    },
-    {
-      "id": 2,
-      "company": "IT Directorate, Bangladesh Army",
-      "position": "QA Engineer (Part-time)",
-      "period": "Mar 2025 - Nov 2025",
-      "location": "Remote",
-      "achievements": [
-        "Automated critical UI workflows using multiple frameworks based on project needs",
-        "Executed performance and load testing using JMeter and Locust",
-        "Collaborated with developers and stakeholders in Agile/Scrum environments"
-      ],
-      "technologies": ["Selenium", "JMeter", "Locust", "Agile"]
-    }
-  ],
   "education": [
     {
-      "degree": "B.Sc. in Computer Science & Engineering (CSE)",
+      "degree": "B.Sc. in Computer Science & Engineering",
       "institution": "Daffodil International University",
-      "year": "2023"
+      "location": "Dhaka, Bangladesh",
+      "period": "2019 - 2023 (Completed October 2023)"
     }
   ],
   "certifications": [
     {
-      "name": "SQA: Manual & Automated Testing",
-      "issuer": "ostad.app",
-      "year": "2023"
+      "name": "Software Quality Assurance (SQA)",
+      "issuer": "ostad.app"
+    },
+    {
+      "name": "API Testing with Postman",
+      "issuer": "ostad.app"
+    },
+    {
+      "name": "Test Automation with Playwright",
+      "issuer": "ostad.app"
+    },
+    {
+      "name": "Test Automation Fundamentals",
+      "issuer": "Test Automation University"
     }
   ],
-  "stats": {
-    "automationCoverage": 85,
-    "testAccuracy": 92,
-    "bugDetection": 88,
-    "ciCdIntegration": 90,
-    "testEfficiency": 87,
-    "clientSatisfaction": 94
+  "currentlyUpskilling": [
+    {
+      "name": "Playwright + TypeScript",
+      "purpose": "Typed E2E & API automation in CI"
+    },
+    {
+      "name": "GitHub Actions CI/CD + Docker",
+      "purpose": "Automated regression & Newman API gates on push"
+    },
+    {
+      "name": "Advanced T-SQL & Indexing",
+      "purpose": "Window functions, query plans & backend triage"
+    }
+  ],
+  "approach": [
+    {
+      "title": "Map the business risk first",
+      "text": "Identify what breaks revenue, citizen records, or data integrity before writing a single test case or migration query."
+    },
+    {
+      "title": "Validate data before touching production",
+      "text": "Enforce explicit typing, NFC Unicode normalization, and 3-bucket pre-validation (Ready / Needs Review / Excluded)."
+    },
+    {
+      "title": "Test every layer",
+      "text": "UI flows, REST API contracts with Postman/Newman, concurrency under JMeter/Locust, and SQL Server row/amount parity."
+    },
+    {
+      "title": "Audit AI-accelerated tooling rigorously",
+      "text": "Use AI to accelerate script and framework scaffolding, then prove correctness with pytest, edge-case fixtures, and independent verification."
+    },
+    {
+      "title": "Ship reversible, traceable releases",
+      "text": "Transactional scripts, JSONL audit logs, clear defect reports, and structured regression sign-off."
+    }
+  ],
+  "experience": [
+    {
+      "company": "RK Software (Bangladesh) Limited",
+      "position": "SQA Engineer",
+      "period": "March 2025 - Present",
+      "location": "Mohakhali DOHS, Dhaka, Bangladesh",
+      "achievements": [
+        "Execute functional, regression, smoke, and UAT testing across enterprise web applications; manage defect triage in Jira and release-readiness sign-off with engineering teams.",
+        "Design and execute session-based load tests using JMeter and Locust on high-traffic portals (including RK Courier System) to pinpoint latency, throughput, and server bottlenecks."
+      ],
+      "assignments": [
+        {
+          "title": "Pourashava Centralized Municipal Platform (76 Live Production Modules)",
+          "period": "Ongoing",
+          "org": "Centralized GovTech revenue platform running Water, Trade License & Holding Tax modules",
+          "bullets": [
+            "Migrated, reconciled, and onboarded 76 live municipal modules (Water Billing, Trade License, and Holding Tax—1 to 3 modules per Pourashava) into a centralized SQL Server production database powering the live application.",
+            "Owned multi-table schema mapping, SQL Server staging, source-versus-loaded parity checks, and transactional reversible correction scripts with exception reports for every mismatch.",
+            "Built and validated Python/Streamlit ETL tooling for legacy Bengali (Bijoy/SutonnyMJ) Unicode conversion, proportional tax-head splits, and arrear-opening preparation.",
+            "Conducted initial UAT walkthroughs and functional training for municipal client users during go-live."
+          ]
+        },
+        {
+          "title": "DNCC Revenue Automation System",
+          "period": "March 2025 - September 2026",
+          "org": "Enterprise GovTech revenue platform delivered through RK Software (Bangladesh) Limited under formal third-party IT audit inspections",
+          "bullets": [
+            "Served as QA specialist for the Dhaka North City Corporation (DNCC) revenue automation system meeting formal government IT audit and release-readiness inspection standards.",
+            "Executed Phase-1 load testing and performance validation across the Citizen Portal, Corporation Portal, and administrative modules.",
+            "Verified role-based workflows across 10+ administrative panels including Taxation Officer, Zonal Executive Officer, Mayor, and License Supervisor.",
+            "Validated REST APIs synchronizing data between BIDA (Bangladesh Investment Development Authority) and DNCC, confirming pre-release contract and data readiness."
+          ]
+        }
+      ],
+      "technologies": [
+        "SQL Server / SSMS",
+        "Postman",
+        "Newman",
+        "JMeter",
+        "Locust",
+        "Python",
+        "Playwright",
+        "pytest",
+        "Jira",
+        "Git"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "migration-pipeline",
+      "featured": true,
+      "title": "Municipal Data Migration & Reconciliation Pipeline (76 Live Modules)",
+      "kind": "Production client work",
+      "status": "Live in production",
+      "problem": "Legacy Holding Tax, Trade License, and Water registers from Pourashavas arrived as inconsistent Excel, PDF, or Word files with corrupted ANSI Bengali text and had to land cleanly in a multi-table SQL Server production database.",
+      "solution": "Built an end-to-end staging and reconciliation workflow: explicit-typed ingestion, Unicode NFC normalization, foreign-key ID resolution, transactional INSERT...SELECT loads with rule-based account numbers, and reversible correction scripts.",
+      "tricky": [
+        "SILENT CORRUPTION: The ACE OLEDB driver guessed column types in staging and silently dropped Bengali text in mixed columns. Fix: explicit typing plus a source-vs-loaded cell-count parity gate.",
+        "INVISIBLE MISMATCH: Precomposed vs. decomposed Bengali nukta characters look identical but fail SQL joins. Fix: NFC-normalize both sides before comparison.",
+        "SAFE FIXES: Corrections written as transactional, reversible scripts on stable join keys so every production change is traceable and undoable.",
+        "RULE-BASED IDS: Account numbers combine zero-padded prefixes, constants, and running sequences with strict length rules where one off-by-one breaks downstream records."
+      ],
+      "technologies": [
+        "SQL Server",
+        "Python",
+        "Streamlit",
+        "openpyxl",
+        "Unicode NFC"
+      ],
+      "links": {},
+      "resume": [
+        "Municipal Data Migration & Reconciliation Pipeline (76 Live Modules)",
+        "SQL Server, Python, openpyxl, pandas",
+        "Engineered and validated multi-table staging, Unicode NFC normalization, and source-vs-loaded reconciliation scripts for 76 live municipal modules (Water, Trade License, Holding Tax); eliminated silent driver type-guessing text loss via explicit typing and automated parity checks."
+      ]
+    },
+    {
+      "id": "tax-head-engine",
+      "featured": true,
+      "title": "Tax-Head, Arrear & Bill Allocation Engine",
+      "kind": "Production client work",
+      "status": "Live internal tool",
+      "problem": "Master registers store one total tax amount per holding, while production child tables require one row per applicable tax head (holding, water, lighting, conservancy) plus arrear and bill rows—with completely different head IDs and rates per municipality.",
+      "solution": "Consolidated standalone scripts into a configuration-driven Streamlit app where each administration's head catalog loads from JSON. Generates child rows only for applicable heads, splits arrears/surcharges proportionally by fixed catalog rate, and enforces pre-load validation.",
+      "tricky": [
+        "PROPORTIONAL SPLIT: A 10% total (7% holding + 3% water) splits arrears 7/10 and 3/10 using catalog rates rather than amount columns.",
+        "EXACT TOTALS: Largest-remainder rounding guarantees split child rows sum back to the master amount to the exact paisa.",
+        "AMBIGUOUS RATES: Combines ordered prefix matching with combinatorial rate matching to resolve multi-head totals.",
+        "PERFORMANCE AT SCALE: Vectorized the head-matching engine after 150,000-row municipal files hit memory and timeout limits."
+      ],
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "pandas",
+        "SQL Server",
+        "JSON Config"
+      ],
+      "links": {},
+      "resume": [
+        "Tax-Head, Arrear & Bill Allocation Engine",
+        "Python, Streamlit, pandas, SQL Server",
+        "Built a configuration-driven allocation engine supporting per-municipality tax-head catalogs, proportional arrear/surcharge splitting with largest-remainder paisa-exact rounding, and vectorized processing for 150k+ row datasets."
+      ]
+    },
+    {
+      "id": "trade-license-pipeline",
+      "featured": true,
+      "title": "Trade License Reconciliation & Batch Entry Pipeline",
+      "kind": "Production client work",
+      "status": "Reconciliation live; automation active",
+      "problem": "Municipal trade-license registers contained duplicate license numbers, inconsistent fees/VAT, and Bengali spelling variants that caused rejections and silent duplicates during onboarding.",
+      "solution": "Three-stage pipeline (normalize, reconcile, automate entry) backed by a 36-column validated schema, JSONL audit logs, and three-bucket pre-validation (Ready, Needs Review, Excluded) written directly back to Excel.",
+      "tricky": [
+        "DUPLICATE PRIMARY KEY: Switching reconciliation to composite keys (mobile + business name) uncovered 15 genuinely missing records in a single 450-row register.",
+        "NEVER-DECREASE FEE RULE: Merging near-identical records enforces monotonic fee updates with coupled VAT and total recalculation.",
+        "SILENT HEADER BUG: Decomposed Bengali characters in one Excel header silently broke date lookups across every row; fixed with NFC header normalization.",
+        "RESUMABLE EXECUTION: Row-level status tracking and JSONL audit logs keyed by row serial allow safe restarts without duplicate submissions."
+      ],
+      "technologies": [
+        "Python",
+        "Playwright",
+        "openpyxl",
+        "pdfplumber",
+        "SQL Server"
+      ],
+      "links": {},
+      "resume": [
+        "Trade License Reconciliation & Batch Entry Pipeline",
+        "Python, Playwright, openpyxl, SQL Server",
+        "Built a 3-stage reconciliation and Playwright batch-entry workflow with composite-key deduplication, 3-bucket pre-validation (Ready/Needs Review/Excluded), and resumable JSONL audit logs."
+      ]
+    },
+    {
+      "id": "bengali-converter",
+      "featured": true,
+      "title": "Bijoy/SutonnyMJ to Unicode Conversion Utility",
+      "kind": "Tool",
+      "status": "Production utility",
+      "problem": "Legacy ANSI Bengali (SutonnyMJ/Bijoy) inside municipal DOCX, Excel, PDF, and database tables is unreadable by modern web apps and breaks SQL search/joins.",
+      "solution": "Installable Python package with a Streamlit UI (single & bulk modes) and a pytest regression suite. Handles reph ordering, pre-base vowels, OOXML schema ordering, and whole-table database text conversions.",
+      "tricky": [
+        "OOXML SCHEMA ORDER: Microsoft Word rejected converted DOCX files when font nodes were appended out of schema order; fixed with a schema-position helper and regression test.",
+        "PDF SPACE RECONSTRUCTION: pdfplumber's character API drops inter-word spaces; rebuilt spacing explicitly and tracked ward-column state across page breaks.",
+        "INDEPENDENT VERIFICATION: Outputs are re-read with a separate parser from the writer and guarded by real-file regression tests."
+      ],
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "pdfplumber",
+        "pytest",
+        "Unicode"
+      ],
+      "links": {},
+      "resume": [
+        "Bijoy/SutonnyMJ to Unicode Conversion Utility",
+        "Python, Streamlit, pdfplumber, pytest",
+        "Developed an installable ANSI-to-Unicode Bengali converter for DOCX, XLSX, CSV, PDF, and database tables, backed by a pytest regression suite covering OOXML schema ordering, PDF spacing, and numeric-cell coercion."
+      ]
+    },
+    {
+      "id": "playwright-framework",
+      "featured": true,
+      "title": "Playwright TypeScript UI & API CI Suite (RoktoDesk & AeroTech)",
+      "kind": "UI Testing & CI",
+      "status": "Active · GitHub Actions CI",
+      "solution": "Built a strict TypeScript Playwright POM suite running across Desktop Chrome and Mobile Chrome (Pixel 7) against RoktoDesk and AeroTech, wired into GitHub Actions CI with scheduled daily runs, HTML reports, JUnit XML, and failure traces.",
+      "technologies": [
+        "Playwright",
+        "TypeScript",
+        "POM",
+        "GitHub Actions CI",
+        "REST API"
+      ],
+      "links": {},
+      "problem": "Live web builds need continuous UI, mobile responsive, and API regression checks so broken layouts, 5xx errors, or runtime JS exceptions are caught automatically.",
+      "tricky": [
+        "MULTI-VIEWPORT OVERFLOW: Automated horizontal scroll-width checks catch mobile layout breaks across Pixel 7 and Desktop viewports.",
+        "LIVE TELEMETRY GATES: Page listeners fail builds automatically on uncaught JS pageerror exceptions or HTTP 5xx network responses.",
+        "CI ARTIFACTS: Every GitHub Actions push and daily 9 AM Dhaka run archives Playwright HTML reports and failure traces."
+      ],
+      "resume": [
+        "Playwright TypeScript UI & API CI Suite (RoktoDesk & AeroTech)",
+        "Playwright, TypeScript, POM, GitHub Actions",
+        "Built a TypeScript Page Object Model UI and API contract suite verifying desktop/mobile layouts, JS runtime health, and HTTP SLAs for RoktoDesk and AeroTech, with automated GitHub Actions CI runs and HTML report artifacts."
+      ]
+    },
+    {
+      "id": "cypress-pom",
+      "featured": true,
+      "title": "Cypress UI Automation Framework (POM)",
+      "kind": "UI Testing",
+      "status": "Complete",
+      "solution": "Page Object Model end-to-end UI suite covering authentication, product flows, and checkout assertions against automationexercise.com.",
+      "technologies": [
+        "Cypress",
+        "JavaScript",
+        "POM"
+      ],
+      "links": {
+        "github": "https://github.com/rizbiislam/Automation-Exercise-testing-with-Cypress"
+      }
+    },
+    {
+      "id": "selenium-testng",
+      "featured": false,
+      "title": "Selenium WebDriver + TestNG UI Suite (OpenCart)",
+      "kind": "UI Testing",
+      "status": "Complete",
+      "solution": "Java/TestNG regression suite automating search, cart management, and checkout validations on the OpenCart storefront.",
+      "technologies": [
+        "Selenium WebDriver",
+        "Java",
+        "TestNG"
+      ],
+      "links": {
+        "github": "https://github.com/rizbiislam/OpenCart-Automation"
+      }
+    },
+    {
+      "id": "mdf-ldf-tool",
+      "featured": false,
+      "title": "SQL Server MDF/LDF to Excel Extractor",
+      "kind": "Tool",
+      "status": "Working (Windows / LocalDB)",
+      "solution": "Lightweight Streamlit utility that attaches raw SQL Server MDF/LDF backups via LocalDB and exports clean Excel workbooks for rapid QA inspection.",
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "SQL Server LocalDB"
+      ],
+      "links": {}
+    },
+    {
+      "id": "roktodesk",
+      "featured": true,
+      "title": "RoktoDesk",
+      "kind": "Recent Build + UI Tested",
+      "status": "Live demo",
+      "solution": "Recent web application deployed as a live demo and covered by automated Playwright TypeScript UI, mobile responsive, and availability checks.",
+      "technologies": [
+        "Web App",
+        "Playwright UI QA",
+        "Responsive Check"
+      ],
+      "links": {
+        "demo": "https://roktodesk.unaux.com"
+      }
+    },
+    {
+      "id": "aerotech",
+      "featured": true,
+      "title": "AeroTech",
+      "kind": "Recent Build + UI Tested",
+      "status": "Live demo",
+      "solution": "Recent web platform deployed as a live demo and covered by automated Playwright TypeScript UI, mobile responsive, and availability checks.",
+      "technologies": [
+        "Web App",
+        "Playwright UI QA",
+        "Responsive Check"
+      ],
+      "links": {
+        "demo": "https://aerotech.unaux.com"
+      }
+    }
+  ],
+  "assets": {
+    "hero": {
+      "src": "assets/hero-800.webp",
+      "src480": "assets/hero-480.webp",
+      "w": 800,
+      "h": 800,
+      "alt": "Rizbi Islam presenting at a podium in a formal blazer and tie"
+    },
+    "milestones": [
+      {
+        "src": "assets/m1-800.webp",
+        "src480": "assets/m1-480.webp",
+        "w": 800,
+        "h": 1000,
+        "alt": "Rizbi Islam tossing his graduation cap on the Daffodil International University campus"
+      },
+      {
+        "src": "assets/m2-800.webp",
+        "src480": "assets/m2-480.webp",
+        "w": 800,
+        "h": 1000,
+        "alt": "Rizbi Islam in a graduation gown on the campus lawn"
+      }
+    ]
   }
 }
